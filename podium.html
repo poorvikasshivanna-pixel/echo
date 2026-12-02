@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Teacher Portal — Project ECHO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a href="./index.html" class="brand"><span class="brand-dot"></span>PROJECT <span>ECHO</span></a>
+      <div class="topbar-actions">
+        <button type="button" id="hud-logout-btn" class="btn btn-ghost btn-compact hidden">Lock</button>
+        <a href="./index.html" class="btn btn-ghost btn-compact">Hub</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Teacher Password Gate -->
+  <section id="hud-auth-view" class="auth-wrap">
+    <form id="hud-auth-form" class="card auth-card">
+      <div>
+        <div class="eyebrow">Faculty Access</div>
+        <h1>Teacher Portal</h1>
+      </div>
+      <div class="field">
+        <label for="hud-auth-pass">Teacher Password</label>
+        <input id="hud-auth-pass" class="input" type="password" placeholder="Enter teacher password" autocomplete="current-password" required />
+      </div>
+      <div id="hud-auth-err" class="status-msg err"></div>
+      <button type="submit" class="btn btn-primary btn-block">Unlock Teacher Portal</button>
+      <div class="cred-hint">
+        Demo Teacher Password: <strong>TEACH2026</strong>
+      </div>
+    </form>
+  </section>
+
+  <!-- Authenticated Teacher Podium HUD -->
+  <main id="hud-app-view" class="podium-main hidden">
+    <div class="wrap podium-grid">
+      <!-- Room & QR Sidebar -->
+      <aside class="card qr-box">
+        <div class="eyebrow" style="margin-bottom:0;">Active Classroom</div>
+        <span id="hud-room-code" class="pill">CSE101</span>
+        <img id="hud-qr-img" class="qr-img" alt="Classroom QR Code" />
+        <div id="hud-qr-url" style="font-family:var(--font-mono); font-size:0.7rem; color:var(--text-dim); word-break:break-all;"></div>
+
+        <form id="hud-new-room-form" style="width:100%; display:flex; flex-direction:column; gap:8px; margin-top:6px; text-align:left;">
+          <div class="field">
+            <label for="hud-new-pass">New Room Passcode (Optional)</label>
+            <input id="hud-new-pass" class="input" type="text" placeholder="Default: ECHO2026" maxlength="24" />
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">+ Create New Room</button>
+        </form>
+
+        <button type="button" id="hud-pause-btn" class="btn btn-ghost btn-block">Pause Session (Kill-Switch)</button>
+        <button type="button" id="hud-purge-btn" class="btn btn-danger btn-block">End &amp; Purge Session</button>
+      </aside>
+
+      <!-- Live Telemetry & Doubts -->
+      <section class="card" style="display:flex; flex-direction:column; gap:18px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div id="hud-title" style="font-family:var(--font-mono); font-size:0.86rem; font-weight:600;">PODIUM HUD: CSE101</div>
+          <div id="hud-elapsed" style="font-family:var(--font-mono); font-size:0.78rem; color:var(--text-muted);">Elapsed: 00:00</div>
+        </div>
+
+        <div class="comp-card">
+          <div>
+            <div class="eyebrow">Live Comprehension Index</div>
+            <div style="display:flex; align-items:baseline; gap:8px; flex-wrap:wrap;">
+              <span id="hud-comp-percent" class="comp-num healthy">100%</span>
+              <span id="hud-comp-status" style="font-size:0.88rem; color:var(--text-muted);">(Optimal Pace)</span>
+            </div>
+            <div id="hud-comp-sub" style="font-size:0.8rem; color:var(--text-muted); margin-top:6px;">
+              0 students signaled confusion in the last 2 minutes
+            </div>
+          </div>
+          <div class="gauge-wrap">
+            <svg class="gauge-svg" viewBox="0 0 84 84">
+              <circle class="gauge-bg" cx="42" cy="42" r="34"></circle>
+              <circle id="hud-gauge-ring" class="gauge-fg healthy" cx="42" cy="42" r="34" stroke-dasharray="213.6" stroke-dashoffset="0"></circle>
+            </svg>
+            <div class="gauge-text" id="hud-gauge-text">100%</div>
+          </div>
+        </div>
+
+        <div>
+          <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:0.72rem; color:var(--text-dim); text-transform:uppercase; margin-bottom:10px;">
+            <span>Top Filtered Doubts (Quorum &ge; 3)</span>
+            <span style="color:var(--cyan);">Filter: Active</span>
+          </div>
+          <div id="hud-doubts" class="doubt-list"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+  <script src="./localEngine.js"></script>
+  <script src="./app.js"></script>
+  <script>
+    window.ECHO.initPodiumPage();
+  </script>
+</body>
+</html>

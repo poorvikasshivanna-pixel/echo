@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Student Portal — Project ECHO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="oled">
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a href="./index.html" class="brand"><span class="brand-dot"></span>PROJECT <span>ECHO</span></a>
+      <div class="topbar-actions">
+        <button type="button" id="stu-logout-btn" class="btn btn-ghost btn-compact hidden">Lock</button>
+        <a href="./index.html" class="btn btn-ghost btn-compact">Hub</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Password Gate -->
+  <section id="stu-auth-view" class="auth-wrap">
+    <form id="stu-auth-form" class="card auth-card">
+      <div>
+        <div class="eyebrow">Student Access</div>
+        <h1>Join Classroom</h1>
+      </div>
+      <div class="field">
+        <label for="stu-auth-room">Room Code</label>
+        <input id="stu-auth-room" class="input input-mono" type="text" maxlength="10" placeholder="CSE101" required />
+      </div>
+      <div class="field">
+        <label for="stu-auth-pass">Classroom Passcode</label>
+        <input id="stu-auth-pass" class="input" type="password" placeholder="Enter passcode" autocomplete="current-password" required />
+      </div>
+      <div id="stu-auth-err" class="status-msg err"></div>
+      <button type="submit" class="btn btn-primary btn-block">Unlock Student Portal</button>
+      <div class="cred-hint">
+        Demo Room <strong>CSE101</strong> Passcode: <strong>ECHO2026</strong>
+      </div>
+    </form>
+  </section>
+
+  <!-- Authenticated Student Interface -->
+  <main id="stu-app-view" class="student-main hidden">
+    <div class="student-status-bar">
+      <span id="stu-room-label" style="color:var(--text);">CSE101</span>
+      <span id="stu-handle" style="color:var(--cyan);">Anonymous #--</span>
+    </div>
+
+    <button type="button" id="stu-confused-btn" class="btn-confused">
+      <span class="btn-confused-title">&#9889; I'M CONFUSED</span>
+      <span class="btn-confused-sub">Tap once to signal pacing</span>
+    </button>
+
+    <div id="stu-feedback-msg" class="status-msg" style="text-align:center;">Zero-knowledge session active</div>
+
+    <form id="stu-doubt-form" class="doubt-compose">
+      <div class="doubt-row">
+        <input id="stu-doubt-input" class="input" type="text" maxlength="80" placeholder="Ask a short doubt (max 80 chars)" autocomplete="off" />
+        <button type="submit" class="btn btn-primary">Ask</button>
+      </div>
+      <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:0.72rem; color:var(--text-dim);">
+        <span>NLP Filter Active</span>
+        <span id="stu-char-count">0 / 80</span>
+      </div>
+    </form>
+
+    <div class="eyebrow" style="margin-top:4px;">Peer Doubts (+1 Upvote)</div>
+    <div id="stu-doubts-list" class="doubt-list"></div>
+  </main>
+
+  <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+  <script src="./localEngine.js"></script>
+  <script src="./app.js"></script>
+  <script>
+    window.ECHO.initStudentPage();
+  </script>
+</body>
+</html>

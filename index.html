@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Project ECHO — Classroom Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a href="./index.html" class="brand"><span class="brand-dot"></span>PROJECT <span>ECHO</span></a>
+      <div class="topbar-actions">
+        <a href="./student.html?room=CSE101" class="btn btn-ghost btn-compact">Student</a>
+        <a href="./podium.html?room=CSE101" class="btn btn-primary btn-compact">Teacher</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="hub-shell">
+    <div class="wrap">
+      <div class="hub-hero">
+        <h1>PROJECT <span>ECHO</span></h1>
+        <p>Password-protected classroom pacing &amp; anonymous comprehension feedback.</p>
+      </div>
+
+      <div class="hub-grid">
+        <!-- Student Portal Card -->
+        <section class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:18px;">
+          <div>
+            <div class="eyebrow">For Students</div>
+            <h2 style="font-size:1.28rem; margin-bottom:8px;">Student Portal</h2>
+            <p style="color:var(--text-muted); font-size:0.9rem; line-height:1.5;">
+              Enter your room code and classroom passcode to join anonymously. Signal confusion or upvote doubts in real time.
+            </p>
+          </div>
+          <form id="hub-student-form" style="display:flex; flex-direction:column; gap:10px;">
+            <div class="field">
+              <label for="hub-room-input">Room Code</label>
+              <input id="hub-room-input" class="input input-mono" type="text" value="CSE101" maxlength="10" required />
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Continue to Student Login</button>
+          </form>
+        </section>
+
+        <!-- Teacher Portal Card -->
+        <section class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:18px;">
+          <div>
+            <div class="eyebrow">For Faculty</div>
+            <h2 style="font-size:1.28rem; margin-bottom:8px;">Teacher Portal</h2>
+            <p style="color:var(--text-muted); font-size:0.9rem; line-height:1.5;">
+              Sign in with the teacher password to monitor live comprehension, view top doubts, create rooms, or pause sessions.
+            </p>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <a href="./podium.html?room=CSE101" class="btn btn-primary btn-block">Open Teacher Login</a>
+          </div>
+        </section>
+
+        <!-- Example Test QR Card -->
+        <aside class="card qr-box">
+          <div class="eyebrow" style="margin-bottom:0;">First-Time Testing QR</div>
+          <span class="pill">Room: CSE101</span>
+          <img id="hub-qr-img" class="qr-img" alt="Example QR code for room CSE101" />
+          <div id="hub-qr-url" style="font-family:var(--font-mono); font-size:0.7rem; color:var(--text-dim); word-break:break-all;"></div>
+          <div class="cred-hint">
+            <div>Student Passcode: <strong>ECHO2026</strong></div>
+            <div>Teacher Password: <strong>TEACH2026</strong></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+  <script src="./localEngine.js"></script>
+  <script src="./app.js"></script>
+  <script>
+    window.ECHO.initPortalHub();
+  </script>
+</body>
+</html>
